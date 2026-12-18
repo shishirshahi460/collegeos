@@ -1,0 +1,12 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: collegeos-mongo
+    ports: ["27017:27017"]
+    volumes: ["mongo_data:/data/db"]
+  redis:
+    image: redis:7-alpine
+    container_name: collegeos-redis
+    ports: ["6379:6379"]
+volumes:
+  mongo_data:
