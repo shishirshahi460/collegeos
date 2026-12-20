@@ -9,6 +9,7 @@ import { validateEnv, type Env } from './config/env';
 import { HealthModule } from './health/health.module';
 import { MailModule } from './mail/mail.module';
 import { PlatformUsersModule } from './platform-users/platform-users.module';
+import { TenancyModule } from './tenancy/tenancy.module';
 import { TenantsModule } from './tenants/tenants.module';
 import { UsersModule } from './users/users.module';
 
@@ -29,6 +30,7 @@ import { UsersModule } from './users/users.module';
     AuthModule,
     CollegesModule,
     TenantsModule,
+    TenancyModule,
     HealthModule,
   ],
 })

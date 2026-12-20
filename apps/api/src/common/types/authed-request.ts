@@ -8,6 +8,16 @@ export interface AuthContext {
   sessionId: string;
 }
 
+export interface TenantContext {
+  collegeId: string;
+  slug: string;
+  collegeName: string;
+  membershipId: string;
+  roles: { id: string; key?: string; name: string }[];
+  permissions: string[];
+}
+
 export interface AuthedRequest extends Request {
   auth?: AuthContext;
+  tenant?: TenantContext;
 }

@@ -28,6 +28,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     let status: number = HttpStatus.INTERNAL_SERVER_ERROR;
     let message = 'Something went wrong';
     let details: unknown;
+    let explicitCode: ErrorCode | undefined;
 
     if (exception instanceof HttpException) {
       status = exception.getStatus();
@@ -35,7 +36,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
       if (typeof body === 'string') {
         message = body;
       } else if (body && typeof body === 'object') {
-        const b = body as { message?: string | string[] };
+        const b = body as { message?: string | string[]; errorCode?: ErrorCode };
+        if (b.errorCode) explicitCode = b.errorCode;
         if (Array.isArray(b.message)) {
           message = 'Validation failed';
           details = b.message;
@@ -51,7 +53,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const payload: ApiError = {
       success: false,
       message,
-      errorCode: codeByStatus[status] ?? 'INTERNAL_ERROR',
+      errorCode: explicitCode ?? codeByStatus[status] ?? 'INTERNAL_ERROR',
       ...(details ? { details } : {}),
     };
     res.status(status).json(payload);

@@ -1,0 +1,5 @@
+import { SetMetadata } from '@nestjs/common';
+
+export const TENANT_SCOPED_KEY = 'tenantScoped';
+/** Route le college (tenant) context chahincha: login + us college ko active membership. */
+export const TenantScoped = () => SetMetadata(TENANT_SCOPED_KEY, true);

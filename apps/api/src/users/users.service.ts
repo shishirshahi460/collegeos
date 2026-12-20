@@ -22,6 +22,10 @@ export class UsersService {
     return this.model.findById(id).exec();
   }
 
+  findManyByIds(ids: string[]): Promise<UserDocument[]> {
+    return this.model.find({ _id: { $in: ids } }).exec();
+  }
+
   async create(data: { fullName: string; email: string; passwordHash: string }): Promise<UserDocument> {
     try {
       return await this.model.create(data);

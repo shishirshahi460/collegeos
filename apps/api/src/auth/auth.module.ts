@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { MongooseModule } from '@nestjs/mongoose';
 import { PlatformUsersModule } from '../platform-users/platform-users.module';
+import { TenancyModule } from '../tenancy/tenancy.module';
 import { UsersModule } from '../users/users.module';
 import { AuthController } from './auth.controller';
 import { AuthGuard } from './auth.guard';
@@ -22,6 +23,7 @@ import { SessionsService } from './sessions.service';
     ]),
     UsersModule,
     PlatformUsersModule,
+    TenancyModule,
   ],
   controllers: [AuthController, PlatformAuthController],
   providers: [
