@@ -1,15 +1,8 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  // texas.localhost:3000 jasta subdomain ma dev server (HMR, scripts) chalaauna.
+  allowedDevOrigins: ['*.localhost'],
 };
 
 export default nextConfig;
