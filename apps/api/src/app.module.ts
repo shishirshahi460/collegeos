@@ -3,8 +3,11 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuditModule } from './audit/audit.module';
 import { AuthModule } from './auth/auth.module';
+import { RateLimitModule } from './common/guards/rate-limit';
 import { validateEnv, type Env } from './config/env';
 import { HealthModule } from './health/health.module';
+import { MailModule } from './mail/mail.module';
+import { PlatformUsersModule } from './platform-users/platform-users.module';
 import { UsersModule } from './users/users.module';
 
 @Module({
@@ -17,7 +20,10 @@ import { UsersModule } from './users/users.module';
       }),
     }),
     AuditModule,
+    MailModule,
+    RateLimitModule,
     UsersModule,
+    PlatformUsersModule,
     AuthModule,
     HealthModule,
   ],

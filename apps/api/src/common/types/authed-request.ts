@@ -1,7 +1,10 @@
 import type { Request } from 'express';
 
+export type ActorType = 'user' | 'platform';
+
 export interface AuthContext {
-  userId: string;
+  actorType: ActorType;
+  actorId: string;
   sessionId: string;
 }
 

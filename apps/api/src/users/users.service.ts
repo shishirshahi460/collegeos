@@ -10,6 +10,10 @@ const LOCK_MINUTES = 15;
 export class UsersService {
   constructor(@InjectModel(User.name) private readonly model: Model<User>) {}
 
+  findByEmail(email: string): Promise<UserDocument | null> {
+    return this.model.findOne({ email }).exec();
+  }
+
   findByEmailWithPassword(email: string): Promise<UserDocument | null> {
     return this.model.findOne({ email }).select('+passwordHash').exec();
   }
@@ -27,6 +31,13 @@ export class UsersService {
       }
       throw err;
     }
+  }
+
+  async setPassword(id: string, passwordHash: string): Promise<void> {
+    await this.model.updateOne(
+      { _id: id },
+      { $set: { passwordHash, failedLoginCount: 0 }, $unset: { lockedUntil: 1 } },
+    );
   }
 
   async recordLoginSuccess(id: string): Promise<void> {

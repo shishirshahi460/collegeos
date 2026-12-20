@@ -8,6 +8,9 @@ const schema = z.object({
   SESSION_SECRET: z.string().min(16),
   APP_BASE_DOMAIN: z.string().default('localhost'),
   FRONTEND_URL: z.string().url().default('http://localhost:3000'),
+  PLATFORM_ADMIN_EMAIL: z.string().email().optional(),
+  PLATFORM_ADMIN_PASSWORD: z.string().min(12).optional(),
+  PLATFORM_ADMIN_NAME: z.string().min(2).optional(),
 });
 
 export type Env = z.infer<typeof schema>;

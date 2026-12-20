@@ -5,8 +5,11 @@ export type SessionDocument = HydratedDocument<Session>;
 
 @Schema({ collection: 'sessions', timestamps: true })
 export class Session {
-  @Prop({ type: Types.ObjectId, ref: 'User', required: true, index: true })
-  userId!: Types.ObjectId;
+  @Prop({ type: String, enum: ['user', 'platform'], required: true })
+  actorType!: 'user' | 'platform';
+
+  @Prop({ type: Types.ObjectId, required: true })
+  actorId!: Types.ObjectId;
 
   // Token ko SHA-256 hash matra; asal token cookie ma matra hunchha.
   @Prop({ required: true, unique: true })
@@ -26,8 +29,10 @@ export class Session {
 
   @Prop({ default: Date.now })
   lastUsedAt!: Date;
+
+  createdAt?: Date;
 }
 
 export const SessionSchema = SchemaFactory.createForClass(Session);
-// Expire bhayeko session MongoDB le aafai hataucha.
+SessionSchema.index({ actorType: 1, actorId: 1 });
 SessionSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
