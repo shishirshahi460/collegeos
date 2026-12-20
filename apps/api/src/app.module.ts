@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module';
 import { CollegesModule } from './colleges/colleges.module';
 import { RateLimitModule } from './common/guards/rate-limit';
 import { validateEnv, type Env } from './config/env';
+import { DepartmentsModule } from './departments/departments.module';
 import { HealthModule } from './health/health.module';
 import { MailModule } from './mail/mail.module';
 import { PlatformUsersModule } from './platform-users/platform-users.module';
@@ -31,6 +32,7 @@ import { UsersModule } from './users/users.module';
     CollegesModule,
     TenantsModule,
     TenancyModule,
+    DepartmentsModule,
     HealthModule,
   ],
 })
