@@ -110,7 +110,7 @@ export class CollegesService {
     if (Object.keys(set).length === 0) throw new BadRequestException('Nothing to update');
 
     const updated = await this.model
-      .findByIdAndUpdate(id, { $set: set }, { new: true, runValidators: true })
+      .findByIdAndUpdate(id, { $set: set }, { returnDocument: 'after', runValidators: true })
       .exec();
     if (!updated) throw new NotFoundException('College not found');
 
@@ -140,7 +140,7 @@ export class CollegesService {
         ? { $set: { status: dto.status, suspendedReason: dto.reason, suspendedAt: new Date() } }
         : { $set: { status: dto.status }, $unset: { suspendedReason: 1, suspendedAt: 1 } };
 
-    const updated = await this.model.findByIdAndUpdate(id, update, { new: true }).exec();
+    const updated = await this.model.findByIdAndUpdate(id, update, { returnDocument: 'after' }).exec();
     if (!updated) throw new NotFoundException('College not found');
 
     await this.audit.log({

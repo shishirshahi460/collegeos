@@ -61,7 +61,7 @@ export class PlatformUsersService {
 
   async recordLoginFailure(id: string): Promise<void> {
     const user = await this.model
-      .findByIdAndUpdate(id, { $inc: { failedLoginCount: 1 } }, { new: true })
+      .findByIdAndUpdate(id, { $inc: { failedLoginCount: 1 } }, { returnDocument: 'after' })
       .exec();
     if (user && user.failedLoginCount >= MAX_FAILED) {
       await this.model.updateOne(

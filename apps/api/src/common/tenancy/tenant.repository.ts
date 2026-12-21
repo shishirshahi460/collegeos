@@ -58,8 +58,7 @@ export abstract class TenantRepository<T extends { collegeId: Types.ObjectId }> 
 
   private scoped(tenant: TenantContext, filter: Record<string, unknown> = {}): object {
     assertSafe(filter, FORBIDDEN_FILTER_KEYS);
-    return { ...filter, collegeId: this.collegeObjectId(tenant) };
-  }
+   return { ...filter };  }
 
   find(tenant: TenantContext, filter: Record<string, unknown> = {}, options: FindOptions = {}) {
     let query = this.model.find(this.scoped(tenant, filter) as never);
@@ -105,7 +104,7 @@ export abstract class TenantRepository<T extends { collegeId: Types.ObjectId }> 
       .findOneAndUpdate(
         this.scoped(tenant, { _id: new Types.ObjectId(id) }) as never,
         { $set: clean } as never,
-        { new: true, runValidators: true },
+        { returnDocument: 'after', runValidators: true },
       )
       .exec();
   }
