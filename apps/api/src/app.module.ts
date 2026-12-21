@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
+import { AcademicsModule } from './academics/academics.module';
 import { AuditModule } from './audit/audit.module';
 import { AuthModule } from './auth/auth.module';
 import { CollegesModule } from './colleges/colleges.module';
@@ -34,6 +35,7 @@ import { UsersModule } from './users/users.module';
     TenantsModule,
     TenancyModule,
     DepartmentsModule,
+    AcademicsModule,
     InvitationsModule,
     HealthModule,
   ],

@@ -9,6 +9,6 @@ import { Department, DepartmentSchema } from './schemas/department.schema';
   imports: [MongooseModule.forFeature([{ name: Department.name, schema: DepartmentSchema }])],
   controllers: [DepartmentsController],
   providers: [DepartmentsRepository, DepartmentsService],
-  exports: [DepartmentsService],
+  exports: [DepartmentsService, DepartmentsRepository],
 })
 export class DepartmentsModule {}

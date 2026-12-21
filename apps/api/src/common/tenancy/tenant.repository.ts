@@ -58,7 +58,19 @@ export abstract class TenantRepository<T extends { collegeId: Types.ObjectId }> 
 
   private scoped(tenant: TenantContext, filter: Record<string, unknown> = {}): object {
     assertSafe(filter, FORBIDDEN_FILTER_KEYS);
-   return { ...filter };  }
+    return { ...filter, collegeId: this.collegeObjectId(tenant) };
+  }
+
+  private cleanSet(set: Record<string, unknown>): Record<string, unknown> {
+    const clean: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(set)) {
+      if (key === '_id' || key === 'collegeId' || key.startsWith('$')) {
+        throw new BadRequestException(`Field "${key}" cannot be updated`);
+      }
+      clean[key] = value;
+    }
+    return clean;
+  }
 
   find(tenant: TenantContext, filter: Record<string, unknown> = {}, options: FindOptions = {}) {
     let query = this.model.find(this.scoped(tenant, filter) as never);
@@ -91,15 +103,7 @@ export abstract class TenantRepository<T extends { collegeId: Types.ObjectId }> 
 
   async updateById(tenant: TenantContext, id: string, set: Record<string, unknown>) {
     if (!OBJECT_ID.test(id)) return null;
-
-    const clean: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(set)) {
-      if (key === '_id' || key === 'collegeId' || key.startsWith('$')) {
-        throw new BadRequestException(`Field "${key}" cannot be updated`);
-      }
-      clean[key] = value;
-    }
-
+    const clean = this.cleanSet(set);
     return this.model
       .findOneAndUpdate(
         this.scoped(tenant, { _id: new Types.ObjectId(id) }) as never,
@@ -107,6 +111,19 @@ export abstract class TenantRepository<T extends { collegeId: Types.ObjectId }> 
         { returnDocument: 'after', runValidators: true },
       )
       .exec();
+  }
+
+  /** Filter match garne sabai (aafnai college ko) record ma $set. Badlieko count return garchha. */
+  async updateMany(
+    tenant: TenantContext,
+    filter: Record<string, unknown>,
+    set: Record<string, unknown>,
+  ): Promise<number> {
+    const clean = this.cleanSet(set);
+    const res = await this.model
+      .updateMany(this.scoped(tenant, filter) as never, { $set: clean } as never)
+      .exec();
+    return res.modifiedCount;
   }
 
   async deleteById(tenant: TenantContext, id: string): Promise<boolean> {
