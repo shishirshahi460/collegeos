@@ -135,6 +135,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@collegeos/permissions':
+        specifier: workspace:*
+        version: link:../../packages/permissions
       '@collegeos/shared-types':
         specifier: workspace:*
         version: link:../../packages/shared-types

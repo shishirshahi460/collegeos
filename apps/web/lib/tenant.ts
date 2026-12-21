@@ -18,7 +18,7 @@ export async function currentTenantSlug(): Promise<string | null> {
 }
 
 export async function resolveTenant(slug: string): Promise<TenantResult> {
-  const url = `${process.env.NEXT_PUBLIC_API_URL}/tenants/resolve?slug=${encodeURIComponent(slug)}`;
+  const url = `${process.env.API_INTERNAL_URL}/tenants/resolve?slug=${encodeURIComponent(slug)}`;
   try {
     const res = await fetch(url, { cache: 'no-store' });
     if (res.status === 404) return { state: 'not_found' };

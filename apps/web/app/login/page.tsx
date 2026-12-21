@@ -7,7 +7,7 @@ import { Alert } from '@/components/common/Alert';
 import { AuthCard } from '@/components/common/AuthCard';
 import { Button } from '@/components/common/Button';
 import { Field } from '@/components/common/Field';
-import { api, errorMessage } from '@/lib/api';
+import { api, browserTenantSlug, errorMessage } from '@/lib/api';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -22,7 +22,8 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await api('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
-      router.push('/account');
+      // College subdomain ma bhaye college workspace, natra aafno account.
+      router.push(browserTenantSlug() ? '/app' : '/account');
     } catch (err) {
       setError(errorMessage(err));
       setLoading(false);

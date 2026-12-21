@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@collegeos/permissions": "workspace:*",
     "@collegeos/shared-types": "workspace:*",
     "@collegeos/validation": "workspace:*",
     "next": "16.5.3",

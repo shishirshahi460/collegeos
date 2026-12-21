@@ -8,6 +8,7 @@ import { RateLimitModule } from './common/guards/rate-limit';
 import { validateEnv, type Env } from './config/env';
 import { DepartmentsModule } from './departments/departments.module';
 import { HealthModule } from './health/health.module';
+import { InvitationsModule } from './invitations/invitations.module';
 import { MailModule } from './mail/mail.module';
 import { PlatformUsersModule } from './platform-users/platform-users.module';
 import { TenancyModule } from './tenancy/tenancy.module';
@@ -33,6 +34,7 @@ import { UsersModule } from './users/users.module';
     TenantsModule,
     TenancyModule,
     DepartmentsModule,
+    InvitationsModule,
     HealthModule,
   ],
 })
