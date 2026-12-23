@@ -188,6 +188,7 @@ export class ProgramsService {
       periodCount: p.periodCount,
       durationYears: p.durationYears,
       creditSystem: p.creditSystem,
+      gradingSchemeId: p.gradingSchemeId ? String(p.gradingSchemeId) : null,
       status: p.status,
       createdAt: p.createdAt,
       updatedAt: p.updatedAt,
