@@ -1,6 +1,6 @@
 'use client';
 
-import { Building2, CalendarDays, GraduationCap, LayoutDashboard, LogOut, Menu, Users, X } from 'lucide-react';
+import { Award, BookOpen, Building2, CalendarDays, GraduationCap, Layers, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, Users, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
@@ -16,6 +16,11 @@ const ICONS: Record<NavItem['icon'], typeof Menu> = {
   departments: Building2,
   programs: GraduationCap,
   sessions: CalendarDays,
+  subjects: BookOpen,
+  sections: Layers,
+  grading: Award,
+  roles: ShieldCheck,
+  settings: Settings,
 };
 
 type State = 'loading' | 'ready' | 'no_college' | 'denied' | 'error';
