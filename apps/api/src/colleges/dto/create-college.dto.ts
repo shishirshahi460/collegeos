@@ -9,6 +9,7 @@ import {
   MinLength,
   ValidateNested,
 } from 'class-validator';
+import { IsCurrencyCode, IsTimezone } from '../../common/validators/locale.validators';
 import { DATE_DISPLAYS, type DateDisplay } from '../schemas/college.schema';
 
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
@@ -60,11 +61,13 @@ export class CreateCollegeDto {
   @Transform(trim)
   @IsString()
   @MaxLength(60)
+  @IsTimezone()
   timezone?: string;
 
   @IsOptional()
   @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim().toUpperCase() : value))
   @Matches(/^[A-Z]{3}$/, { message: 'currency must be a 3-letter code like NPR' })
+  @IsCurrencyCode()
   currency?: string;
 
   @IsOptional()

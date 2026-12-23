@@ -4,6 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AcademicsModule } from './academics/academics.module';
 import { AuditModule } from './audit/audit.module';
 import { AuthModule } from './auth/auth.module';
+import { CollegeProfileModule } from './college/college-profile.module';
 import { CollegesModule } from './colleges/colleges.module';
 import { RateLimitModule } from './common/guards/rate-limit';
 import { validateEnv, type Env } from './config/env';
@@ -34,6 +35,7 @@ import { UsersModule } from './users/users.module';
     CollegesModule,
     TenantsModule,
     TenancyModule,
+    CollegeProfileModule,
     DepartmentsModule,
     AcademicsModule,
     InvitationsModule,
