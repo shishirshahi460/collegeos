@@ -17,6 +17,9 @@ importers:
 
   apps/api:
     dependencies:
+      '@collegeos/calendar':
+        specifier: workspace:*
+        version: link:../../packages/calendar
       '@collegeos/permissions':
         specifier: workspace:*
         version: link:../../packages/permissions

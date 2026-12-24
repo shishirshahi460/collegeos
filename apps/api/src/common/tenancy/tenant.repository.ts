@@ -56,7 +56,7 @@ export abstract class TenantRepository<T extends { collegeId: Types.ObjectId }> 
     return new Types.ObjectId(tenant.collegeId);
   }
 
-  private scoped(tenant: TenantContext, filter: Record<string, unknown> = {}): object {
+  protected scoped(tenant: TenantContext, filter: Record<string, unknown> = {}): object {
     assertSafe(filter, FORBIDDEN_FILTER_KEYS);
     return { ...filter, collegeId: this.collegeObjectId(tenant) };
   }

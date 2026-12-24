@@ -56,6 +56,12 @@ export class College {
   @Prop({ type: String, enum: DATE_DISPLAYS, default: 'BOTH' })
   dateDisplay!: DateDisplay;
 
+  @Prop({ trim: true, uppercase: true })
+  studentCodePrefix?: string;
+
+  @Prop({ default: '{PREFIX}-{YYYY}-{SEQ:4}' })
+  studentCodePattern!: string;
+
   @Prop({ type: String, enum: COLLEGE_STATUSES, default: 'active', index: true })
   status!: CollegeStatus;
 

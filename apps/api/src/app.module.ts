@@ -8,11 +8,13 @@ import { CollegeProfileModule } from './college/college-profile.module';
 import { CollegesModule } from './colleges/colleges.module';
 import { RateLimitModule } from './common/guards/rate-limit';
 import { validateEnv, type Env } from './config/env';
+import { CountersModule } from './counters/counters.module';
 import { DepartmentsModule } from './departments/departments.module';
 import { HealthModule } from './health/health.module';
 import { InvitationsModule } from './invitations/invitations.module';
 import { MailModule } from './mail/mail.module';
 import { PlatformUsersModule } from './platform-users/platform-users.module';
+import { StudentsModule } from './students/students.module';
 import { TenancyModule } from './tenancy/tenancy.module';
 import { TenantsModule } from './tenants/tenants.module';
 import { UsersModule } from './users/users.module';
@@ -36,8 +38,10 @@ import { UsersModule } from './users/users.module';
     TenantsModule,
     TenancyModule,
     CollegeProfileModule,
+    CountersModule,
     DepartmentsModule,
     AcademicsModule,
+    StudentsModule,
     InvitationsModule,
     HealthModule,
   ],

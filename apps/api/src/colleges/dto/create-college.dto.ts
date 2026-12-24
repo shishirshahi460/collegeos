@@ -11,6 +11,7 @@ import {
 } from 'class-validator';
 import { IsCurrencyCode, IsTimezone } from '../../common/validators/locale.validators';
 import { DATE_DISPLAYS, type DateDisplay } from '../schemas/college.schema';
+import { IsStudentCodePattern } from '../../common/validators/student-code.validator';
 
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
 const lowerTrim = ({ value }: { value: unknown }) =>
@@ -73,4 +74,14 @@ export class CreateCollegeDto {
   @IsOptional()
   @IsIn(DATE_DISPLAYS)
   dateDisplay?: DateDisplay;
+
+  @IsOptional()
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim().toUpperCase() : value))
+  @Matches(/^[A-Z0-9-]{1,10}$/, { message: 'studentCodePrefix must be 1-10 characters: letters, numbers and hyphens' })
+  studentCodePrefix?: string;
+
+  @IsOptional()
+  @Transform(trim)
+  @IsStudentCodePattern()
+  studentCodePattern?: string;
 }

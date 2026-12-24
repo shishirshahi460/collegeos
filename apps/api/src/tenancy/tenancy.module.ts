@@ -10,6 +10,7 @@ import { PlatformMembershipsController } from './platform-memberships.controller
 import { PlatformMembershipsService } from './platform-memberships.service';
 import { MembershipsRepository, RolesRepository } from './roles.repository';
 import { RolesService } from './roles.service';
+import { RolesSyncService } from './roles-sync.service';
 import { Membership, MembershipSchema } from './schemas/membership.schema';
 import { Role, RoleSchema } from './schemas/role.schema';
 import { TenancyService } from './tenancy.service';
@@ -35,6 +36,7 @@ import { TenantController } from './tenant.controller';
     MembershipsRepository,
     CustomRolesService,
     MembersAdminService,
+    RolesSyncService,
   ],
   exports: [TenancyService, RolesService, MembershipsService, RolesRepository, MembershipsRepository],
 })

@@ -66,6 +66,8 @@ export class CollegeProfileService {
       timezone: c.timezone,
       currency: c.currency,
       dateDisplay: c.dateDisplay,
+      studentCodePrefix: c.studentCodePrefix,
+      studentCodePattern: c.studentCodePattern ?? '{PREFIX}-{YYYY}-{SEQ:4}',
       status: c.status,
       enabledModules: c.enabledModules,
       createdAt: c.createdAt,
