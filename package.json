@@ -13,7 +13,8 @@
     "test": "pnpm -r test",
     "test:tenant": "pnpm --filter api test:tenant",
     "infra:up": "docker compose up -d",
-    "infra:down": "docker compose down"
+    "infra:down": "docker compose down",
+    "test:calendar": "pnpm --filter @collegeos/calendar test"
   },
   "devDependencies": {
     "prettier": "^3.3.0",

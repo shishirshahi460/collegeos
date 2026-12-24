@@ -6,6 +6,8 @@ import { Alert } from '@/components/common/Alert';
 import { Button } from '@/components/common/Button';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { DataTable, type Column } from '@/components/common/DataTable';
+import { DateInput } from '@/components/common/DateInput';
+import { DateText } from '@/components/common/DateText';
 import { Field } from '@/components/common/Field';
 import { Modal } from '@/components/common/Modal';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -53,6 +55,10 @@ export default function SessionsPage() {
   async function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!form) return;
+    if (!form.startDate || !form.endDate) {
+      setFormError('Choose both the start date and the end date.');
+      return;
+    }
     setBusy(true);
     setFormError(null);
     try {
@@ -94,7 +100,15 @@ export default function SessionsPage() {
         </div>
       ),
     },
-    { key: 'dates', header: 'Dates', cell: (s) => <span className="tabular-nums">{s.startDate} to {s.endDate}</span> },
+    {
+      key: 'dates',
+      header: 'Dates',
+      cell: (s) => (
+        <span>
+          <DateText value={s.startDate} /> to <DateText value={s.endDate} />
+        </span>
+      ),
+    },
     {
       key: 'status',
       header: 'Status',
@@ -204,21 +218,19 @@ export default function SessionsPage() {
               onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })}
             />
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field
+              <DateInput
                 label="Start date"
                 name="startDate"
-                type="date"
                 required
                 value={form.startDate}
-                onChange={(e) => setForm({ ...form, startDate: e.target.value })}
+                onChange={(iso) => setForm({ ...form, startDate: iso })}
               />
-              <Field
+              <DateInput
                 label="End date"
                 name="endDate"
-                type="date"
                 required
                 value={form.endDate}
-                onChange={(e) => setForm({ ...form, endDate: e.target.value })}
+                onChange={(iso) => setForm({ ...form, endDate: iso })}
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">

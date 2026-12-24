@@ -108,6 +108,10 @@ export default function SettingsPage() {
       setProfile(res.data);
       setForm(toForm(res.data));
       setNotice('Settings saved.');
+      if (profile && res.data.dateDisplay !== profile.dateDisplay) {
+        setNotice('Settings saved. Reloading to apply the new date format...');
+        setTimeout(() => window.location.reload(), 900);
+      }
     } catch (err) {
       setError(errorMessage(err));
     } finally {

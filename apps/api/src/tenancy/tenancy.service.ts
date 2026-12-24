@@ -26,7 +26,7 @@ export class TenancyService {
 
     const denied = () => new ForbiddenException('You do not have access to this college');
 
-    const college = await this.colleges.findOne({ subdomain: slug }).select('name subdomain status').exec();
+    const college = await this.colleges.findOne({ subdomain: slug }).select('name subdomain status dateDisplay').exec();
     if (!college) throw denied();
 
     const collegeId = String(college._id);
@@ -44,6 +44,7 @@ export class TenancyService {
       collegeId,
       slug: college.subdomain,
       collegeName: college.name,
+      dateDisplay: college.dateDisplay,
       membershipId: String(membership._id),
       roles: roles.map((r) => ({ id: String(r._id), key: r.key, name: r.name })),
       permissions,

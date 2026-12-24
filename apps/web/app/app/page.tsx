@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { PERMISSIONS } from '@collegeos/permissions';
 import { PageHeader } from '@/components/common/PageHeader';
 import { useList } from '@/lib/hooks';
+import { DateText } from '@/components/common/DateText';
 import { useTenant } from '@/lib/tenant-context';
 
 interface SessionRow {
@@ -63,7 +64,7 @@ export default function DashboardPage() {
             <p className="mt-2 text-sm text-slate-500">Loading...</p>
           ) : current ? (
             <p className="mt-2 text-sm text-slate-700">
-              <span className="font-medium">{current.name}</span> ({current.startDate} to {current.endDate})
+              <span className="font-medium">{current.name}</span> (<DateText value={current.startDate} /> to <DateText value={current.endDate} />)
             </p>
           ) : (
             <p className="mt-2 text-sm text-slate-500">

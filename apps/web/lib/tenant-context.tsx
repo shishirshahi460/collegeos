@@ -1,9 +1,10 @@
 'use client';
 
+import type { DateDisplay } from '@collegeos/calendar';
 import { createContext, useContext } from 'react';
 
 export interface TenantMe {
-  college: { id: string; name: string; subdomain: string };
+  college: { id: string; name: string; subdomain: string; dateDisplay: DateDisplay };
   roles: { id: string; key?: string; name: string }[];
   permissions: string[];
 }

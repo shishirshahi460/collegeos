@@ -12,6 +12,7 @@ export interface TenantContext {
   collegeId: string;
   slug: string;
   collegeName: string;
+  dateDisplay: 'AD' | 'BS' | 'BOTH';
   membershipId: string;
   roles: { id: string; key?: string; name: string }[];
   permissions: string[];

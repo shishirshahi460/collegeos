@@ -41,7 +41,7 @@ export class TenantController {
     return {
       message: 'OK',
       data: {
-        college: { id: t.collegeId, name: t.collegeName, subdomain: t.slug },
+        college: { id: t.collegeId, name: t.collegeName, subdomain: t.slug, dateDisplay: t.dateDisplay },
         roles: t.roles,
         permissions: t.permissions,
       },

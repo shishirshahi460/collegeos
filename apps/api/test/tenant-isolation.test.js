@@ -161,6 +161,7 @@ describe('Tenant isolation', () => {
       const r = await as('ownerA', 'alpha').get('/tenant/me');
       assert.equal(r.status, 200);
       assert.equal(r.body.data.college.subdomain, 'alpha');
+      assert.equal(r.body.data.college.dateDisplay, 'BOTH');
     });
 
     it('gives the same 403 for a college you are not in and one that does not exist', async () => {
