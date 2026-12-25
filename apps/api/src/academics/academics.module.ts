@@ -57,6 +57,6 @@ import { TermsService } from './terms.service';
     SubjectsService,
     SectionsService,
   ],
-  exports: [ProgramsService, TermsService, SessionsService, GradingSchemesService, SubjectsService, SectionsService],
+  exports: [ProgramsService, TermsService, SessionsService, GradingSchemesService, SubjectsService, SectionsService, ProgramsRepository, TermsRepository, SessionsRepository, SectionsRepository],
 })
 export class AcademicsModule {}

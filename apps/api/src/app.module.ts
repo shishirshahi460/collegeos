@@ -10,6 +10,7 @@ import { RateLimitModule } from './common/guards/rate-limit';
 import { validateEnv, type Env } from './config/env';
 import { CountersModule } from './counters/counters.module';
 import { DepartmentsModule } from './departments/departments.module';
+import { EnrollmentsModule } from './enrollments/enrollments.module';
 import { HealthModule } from './health/health.module';
 import { InvitationsModule } from './invitations/invitations.module';
 import { MailModule } from './mail/mail.module';
@@ -42,6 +43,7 @@ import { UsersModule } from './users/users.module';
     DepartmentsModule,
     AcademicsModule,
     StudentsModule,
+    EnrollmentsModule,
     InvitationsModule,
     HealthModule,
   ],

@@ -30,4 +30,39 @@ export class CountersRepository extends TenantRepository<Counter> {
     }
     throw new Error('Could not allocate a sequence number');
   }
+
+  /**
+   * Seat jasto limit bhako counter, atomic. false = limit pugisakyo. limit nadiyo bhane sadhai +1.
+   * Counter pahilo palta banaudai gareko dui request ko race (11000) lai feri try garera milaunchha.
+   */
+  async claim(tenant: TenantContext, key: string, limit?: number): Promise<boolean> {
+    if (limit === undefined) {
+      await this.next(tenant, key);
+      return true;
+    }
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      try {
+        const doc = await this.model
+          .findOneAndUpdate(
+            this.scoped(tenant, { key, seq: { $lt: limit } }) as never,
+            { $inc: { seq: 1 } } as never,
+            { upsert: true, returnDocument: 'after' },
+          )
+          .exec();
+        if (doc) return true;
+      } catch (err) {
+        if ((err as { code?: number }).code !== 11000) throw err;
+        // Counter chha: limit pugyo ki (false), ki dui jana ek sath banaudai thiye (feri try)?
+        const existing = await this.model.findOne(this.scoped(tenant, { key }) as never).exec();
+        if (existing && existing.seq >= limit) return false;
+      }
+    }
+    throw new Error('Could not claim a seat');
+  }
+
+  async release(tenant: TenantContext, key: string): Promise<void> {
+    await this.model
+      .updateOne(this.scoped(tenant, { key, seq: { $gt: 0 } }) as never, { $inc: { seq: -1 } } as never)
+      .exec();
+  }
 }

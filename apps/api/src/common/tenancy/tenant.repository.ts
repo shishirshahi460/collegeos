@@ -126,6 +126,31 @@ export abstract class TenantRepository<T extends { collegeId: Types.ObjectId }> 
     return res.modifiedCount;
   }
 
+  /** Filter match garne ek record (aafnai college ko) ma $set / $unset; naya document return garchha (match nabhaye null). */
+  async updateOne(
+    tenant: TenantContext,
+    filter: Record<string, unknown>,
+    set: Record<string, unknown>,
+    unset: string[] = [],
+  ) {
+    const clean = this.cleanSet(set);
+    for (const key of unset) {
+      if (key === '_id' || key === 'collegeId' || key.startsWith('$')) {
+        throw new BadRequestException(`Field "${key}" cannot be changed`);
+      }
+    }
+    const update = {
+      $set: clean,
+      ...(unset.length > 0 ? { $unset: Object.fromEntries(unset.map((key) => [key, 1])) } : {}),
+    };
+    return this.model
+      .findOneAndUpdate(this.scoped(tenant, filter) as never, update as never, {
+        returnDocument: 'after',
+        runValidators: true,
+      })
+      .exec();
+  }
+
   async deleteById(tenant: TenantContext, id: string): Promise<boolean> {
     if (!OBJECT_ID.test(id)) return false;
     const res = await this.model

@@ -20,6 +20,8 @@ export const PERMISSIONS = {
   STUDENTS_UPDATE: 'students.update',
   STUDENTS_ARCHIVE: 'students.archive',
   STUDENTS_PERSONAL_VIEW: 'students.personal.view',
+  ENROLLMENTS_VIEW: 'enrollments.view',
+  ENROLLMENTS_MANAGE: 'enrollments.manage',
   TEACHERS_VIEW: 'teachers.view',
   TEACHERS_CREATE: 'teachers.create',
   TEACHERS_UPDATE: 'teachers.update',

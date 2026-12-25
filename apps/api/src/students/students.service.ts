@@ -24,6 +24,7 @@ import {
 } from './dto/student.dto';
 import type { Guardian, StudentAddress, StudentDocument, StudentStatus } from './schemas/student.schema';
 import { StudentsRepository } from './students.repository';
+import { EnrollmentsRepository } from '../enrollments/enrollments.repository';
 
 export interface Viewer {
   /** students.personal.view bhako ho ki. */
@@ -51,6 +52,7 @@ export class StudentsService {
     private readonly repo: StudentsRepository,
     private readonly counters: CountersRepository,
     private readonly settings: CollegeSettingsService,
+    private readonly enrollments: EnrollmentsRepository,
     private readonly audit: AuditService,
   ) {}
 
@@ -175,6 +177,7 @@ export class StudentsService {
   ) {
     const current = await this.require(tenant, id);
     if (current.status === 'archived') throw new ConflictException('An archived student cannot change status');
+    if (status !== 'active') await this.assertNoActiveEnrollment(tenant, id);
 
     const doc = await this.repo.updateById(tenant, id, { status, updatedBy: new Types.ObjectId(actorId) });
     if (!doc) throw new NotFoundException('Student not found');
@@ -191,6 +194,7 @@ export class StudentsService {
   async archive(tenant: TenantContext, actorId: string, id: string, viewer: Viewer, meta: RequestMeta) {
     const current = await this.require(tenant, id);
     if (current.status === 'archived') throw new ConflictException('This student is already archived');
+    await this.assertNoActiveEnrollment(tenant, id);
 
     const doc = await this.repo.updateById(tenant, id, {
       status: 'archived' satisfies StudentStatus,
@@ -294,6 +298,15 @@ export class StudentsService {
   }
 
   // ---------- helpers ----------
+  /** Active enrollment bhako student graduate/withdraw/archive garna mildaina. */
+  private async assertNoActiveEnrollment(tenant: TenantContext, studentId: string): Promise<void> {
+    const active = await this.enrollments.count(tenant, {
+      studentId: new Types.ObjectId(studentId),
+      status: 'active',
+    });
+    if (active > 0) throw new ConflictException("End the student's active enrollment first");
+  }
+
   private async require(tenant: TenantContext, id: string): Promise<StudentDocument> {
     const doc = await this.repo.findById(tenant, id);
     if (!doc) throw new NotFoundException('Student not found');

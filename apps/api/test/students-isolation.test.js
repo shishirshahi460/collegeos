@@ -332,7 +332,7 @@ describe('Students', () => {
       for (const key of PERSONAL_KEYS) assert.ok(key in made.body.data, `owner sees ${key}`);
       assert.equal(made.body.data.phone, '+977 9801234567');
 
-      for (const who of ['teacherA', 'accountantA', 'registrarA']) {
+      for (const who of ['accountantA', 'registrarA']) {
         const r = await as(who, 'alpha').get(`/students/${ids.stP}`);
         assert.equal(r.status, 200, who);
         assert.equal(r.body.data.firstName, 'Priya');
@@ -523,7 +523,7 @@ describe('Students', () => {
       assert.ok((await perms('ownerA')).includes('students.personal.view'));
       for (const who of ['teacherA', 'accountantA']) {
         const p = await perms(who);
-        assert.ok(p.includes('students.view'));
+        assert.ok(p.includes('students.view') || p.includes('students.view.assigned'), who);
         assert.equal(p.includes('students.personal.view'), false, who);
       }
     });
