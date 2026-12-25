@@ -87,6 +87,7 @@ const personal = () => ({
   phone: '+977 9801234567',
   email: 'priya@example.test',
   permanentAddress: { province: 'Bagmati', district: 'Kathmandu', municipality: 'Kathmandu', ward: '10' },
+  temporaryAddress: { province: 'Bagmati', district: 'Lalitpur', municipality: 'Lalitpur', ward: '3' },
 });
 const guardian = (over = {}) => ({ fullName: 'Hari Sharma', relation: 'father', phone: '+977 9801111111', ...over });
 const addDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
